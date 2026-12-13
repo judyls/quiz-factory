@@ -16,9 +16,9 @@ generous grader is the most likely cause of a bad one.
 | --- | --- | --- |
 | What it is | 12 voice items, ~60s each, from `questions.json` | 45-minute session, judged over a full transcript |
 | Ships in | Phase 2 (first) | Phase 3 |
-| Output | composite + percentile + named blind spot → the share artifact | per-axis 0–3 with quoted evidence → the paid report |
+| Output | six axis scores + named blind spot + the at-bar contrast → the share artifact | per-axis 0–3 with quoted evidence → the paid report |
 | Calibrated against | item analysis + human band labels on the same 12 answers | 20+ hand-scored full transcripts |
-| Fails by | items that don't discriminate; percentiles computed too early | flattery; disagreement concentrated in one or two axes |
+| Fails by | items that don't discriminate; any aggregate shipped before Phase 3 | flattery; disagreement concentrated in one or two axes |
 
 They share `rubric.md`, which is why a rubric defect shows up in both. **Calibrate A
 first** — it ships first, it is cheaper to label (12 short answers vs a 45-minute
@@ -62,9 +62,43 @@ are missing.
 
 **Report per axis. Never report one aggregate agreement number.** Graders and humans alike
 fail on one or two specific axes, and an aggregate hides exactly the thing worth knowing.
-Prior expectation, stated in advance so it can be wrong: `tradeoff_articulation` and
-`communication_collaboration` will be the weakest, because both are judgements about the
-form of an answer rather than its content.
+
+**The prior recorded here was wrong, and it is left in place as a record.** It predicted
+`tradeoff_articulation` and `communication_collaboration` would be weakest, because both
+are judgements about the form of an answer rather than its content. In the simulated run
+(`review-harness/findings/run-1/00-SYNTHESIS.md`) **all five reviewers independently nominated
+`capacity_cost_estimation`** as the hardest axis to apply, by five different routes, while
+`tradeoff_articulation` was unanimous on every cell where it appeared.
+
+The revised prior, again stated in advance so it can also be wrong: **the contested boundary
+is 0-vs-1 and 1-vs-2 on `capacity_cost_estimation`, not the 2/3 boundary this plan calls
+"the whole instrument".** The 2/3 call was mechanical in nearly every blind cell. One
+reviewer predicted per-axis reliability will come back lowest on `high_level_design` and
+`deep_dive_failure_modes`, with the data-pipeline item the weakest-correlating; that is a
+second falsifiable prediction and it is recorded here for the same reason.
+
+**Run 2 settled both** (`review-harness/findings/run-2/00-SYNTHESIS.md`), and left this
+plan with one prediction right and one wrong:
+
+- The reliability prediction was **right**. `deep_dive_failure_modes` was the only axis with
+  no unanimous cell, `high_level_design` next. On two cells per axis this is a hint, not a
+  measurement — Cronbach's α on real candidates is still the only thing that settles it.
+- The boundary prediction was **wrong**, and wrong the same way the original one was.
+  `capacity_cost_estimation` came back unanimous on all four cells and is now the most
+  reliable axis in the rubric — because it is the axis that had been rewritten twice. The
+  disagreement had moved to the bands nobody had touched.
+
+**Third prior, recorded for the same reason: disagreement lives at a band boundary, not on
+an axis, and rewriting a band relocates it rather than reducing it.** It will keep moving
+until every band in a cell declares its required clause the way band 3 and band 2 now do.
+The falsification test: declare required clauses for bands 0 and 1, re-run, and if this
+prior is right the next contested cells will be the 2/3 boundaries the plan originally
+expected.
+
+**Two runs now disagree with this plan's framing of the 2/3 boundary as "the whole
+instrument".** It was mechanical in run 1 and one reviewer in run 2 stated plainly that it
+is not what is breaking. The 0/1 boundary matters more, because `any axis < 1.00` is what
+decides the level claim.
 
 ### Sample-size honesty
 
@@ -91,7 +125,7 @@ and the tails are where graders fail.
 | --- | --- | --- |
 | 12 | Real candidates recruited from the cohort (r/ExperiencedDevs, ML-infra Discords), paid, told they are helping calibrate | The actual distribution |
 | 4 | Practitioners who pass these loops, answering normally | Establishes that band 3 is reachable |
-| 4 | Practitioners asked to answer **at the mid-level bar on purpose** | The 1/2 boundary, which is where percentile claims live |
+| 4 | Practitioners asked to answer **at the mid-level bar on purpose** | The 1/2 boundary, which is where the blind-spot claim lives |
 | 12 | **Adversarial plants, authored** (below) | Each targets one specific grader failure |
 
 Real transcripts cannot be replaced by synthetic ones for the first 20. A grader tuned
@@ -153,27 +187,49 @@ choice. These items are open response graded 0–3, so the equivalent checks are
 | Item difficulty | mean band per item across candidates | 1.2 – 2.0 | <1.0: prompt is unclear or unfair, not hard. >2.2: not discriminating |
 | Item discrimination | correlation of item band with the candidate's composite | ≥ 0.25 | <0.15: the item measures something unrelated. Replace it |
 | Floor / ceiling | % of candidates at band 0, % at band 3 | neither >40% | A 60%-at-0 item usually means the prompt withholds something the answer needs |
-| Axis reliability | Cronbach's α across the 4 items of each axis | ≥ 0.6 | <0.5: the four items are not measuring one axis. Likeliest culprit: `communication_collaboration`, where the four items differ in whether pushback occurs |
+| Axis reliability | Cronbach's α across the 4 items of each axis | ≥ 0.6 | <0.5: the four items are not measuring one axis. Simulated review predicted `high_level_design` and `deep_dive_failure_modes` lowest and run 2 agreed on 2 cells per axis (`deep_dive` weakest, no unanimous cell); this plan originally guessed `communication_collaboration`, which came back unanimous. The real α on 4 items per axis is still the test |
+| Aggregation | axis score = mean of assessed item scores, continuous — the rule is in `rubric.md` | — | This was unspecified until two reviewers found the level claim consumed an undefined number. Verify in code that nothing re-rounds an axis score to a band |
 | Answer length | words spoken | median under 170 | Items whose answers systematically run long are over-scoped for 60 seconds |
 
 **Expect to cut items.** 12 items that all survive first contact would be surprising; plan
 to author 4–6 spares from the same families so the instrument stays at 12 after cuts.
 
-### The percentile problem — a content decision, not a GTM one
+### The percentile problem — resolved by cutting it, not by gating it
 
-The share artifact's credibility rests on the percentile, and the percentile cannot exist
-before the cohort does.
+This section used to say the share artifact's credibility rested on a rank, and to gate its
+display at 200 completions. Both are retracted. `rubric.md` → "What ships instead of a level
+claim" cut the composite, the rank and the level claim outright, for a reason no sample size
+addresses: the mapping was **not computable** — the staff row was unreachable and the rows
+were not exhaustive — and 10 of 10 simulated reviewers across two harness runs declined to
+sign it while all 10 signed the six axes.
 
-- **Show no percentile until n ≥ 200 completions.** Until then the reveal shows the band,
-  the named blind spot, and the named strength — which the playbook already says is the
-  substantive part — and says plainly that percentiles unlock once the cohort is large
-  enough. An honest absence is cheaper than a number that moves 20 points in week two.
-- **Re-baseline at n = 200, 1,000, and 5,000**, and expect the distribution to shift:
-  earliest traffic arrives through a sharer's own network and is not representative.
-- Percentiles are computed **per axis as well as composite**, because the named blind spot
-  is an axis-level claim.
-- Store the norm version on every completed attempt, so a user's old scorecard can still
-  be explained after re-baselining.
+The gate is therefore Phase 3 below, agreement against hand-scored sessions, and not a
+completion count. Leaving a count-based rule here was the same propagation failure run 2
+found in Appendix B: the correction landed in one file and the pack went on selling the old
+claim everywhere else. It also left three different gates for one cut feature — 200
+completions here, 300 in the build brief, Phase 3 in the rubric — which is how a build agent
+ends up implementing the earliest one it reads.
+
+**What the diagnostic outputs instead:** the six axis scores (continuous, 0.00–3.00, each
+with its quoted evidence), the named blind spot, the named strength, and what an at-bar
+answer to the same item sounds like. The audience panel measured that trade from the taker's
+side: removing the unlabelled rank moved it from the dealbreaker for 7 of 7 personas to 0 of
+8, and the quoted-evidence reveal was accepted by 8 of 8. The profile is not a consolation
+prize for a missing rank — it is what made the reveal credible.
+
+**Conditions on any future rank**, kept because they were the sound part of this section:
+
+- It is a **norm, not a standard**: where someone sits among self-selected prep-tool users,
+  a harder reference group than the applicant pool, and it must be described that way
+  rather than as "the cohort".
+- It is **re-baselined** at each order of magnitude and expected to shift — the earliest
+  traffic arrives through a sharer's own network and is not representative.
+- Every completed attempt stores its **norm version**, so an old scorecard can still be
+  explained after re-baselining.
+- It is computed **per axis as well as in aggregate**, because the blind spot is an
+  axis-level claim.
+- It ships with the enumeration test `rubric.md` demands of any future level mapping:
+  proof that the mapping is total and that every row is reachable.
 
 ---
 
@@ -269,9 +325,10 @@ against this pack as written.
    is that scores predict loop outcomes. That needs `outcome_reported{result}` at volume,
    it will be self-selected and noisy, and it is a year-one measurement, not a launch one.
    Do not imply it earlier.
-4. **The percentile is a norm, not a standard.** It says where someone sits among
-   self-selected prep-tool users, which is a harder reference group than the general
-   applicant pool and should be described that way rather than as "the cohort".
+4. **No aggregate ships, so Phase 3 validates none.** The composite, the rank and the
+   level claim are cut, not pending; what is being measured here is the six per-axis
+   scores. Any future aggregate is subject to the conditions above, and the first of them
+   is that it is a norm rather than a standard.
 
 ---
 
@@ -281,14 +338,19 @@ against this pack as written.
 is a test per cap. `grader_version` and `norm_version` on every row. The 12 plants belong
 in the test suite as fixtures — they are regression tests on grader harshness, and they are
 the cheapest protection against the grader drifting generous across prompt revisions.
-Percentile display is gated at n ≥ 200.
+No composite, no rank and no level claim ship from the diagnostic — the gate is Phase 3
+agreement, not a completion count. The reveal and the scorecard image must read the same
+field and print the rubric's four band names (`no signal / below bar / at bar / above bar`);
+an axis the 12-item set never assessed is "not assessed", never a 0.
 
 **To the GTM agent:** no calibration number exists yet. When one does, it will carry a
 sample size and an error bar, and both belong in any public claim. The defensible claims
 before calibration are about *method* — a separate out-of-band judge, caps that prevent a
 score without a number, every score carrying quoted evidence, a rubric grounded in
-published guidance with the departures stated — not about agreement. Also: the percentile
-is against self-selected prep-tool users, not against all applicants, and saying so is
-better positioning than the vaguer claim, because this cohort checks.
+published guidance with the departures stated — not about agreement. Also: there is no rank to
+position — it is cut, not pending — so the claim is about method and about the named blind
+spot with the taker's own sentence quoted under it. If a rank ever ships it is against
+self-selected prep-tool users, not against all applicants, and saying so is better
+positioning than the vaguer claim, because this cohort checks.
 
 Cited keys resolve in [`rubric.md`](rubric.md#sources).

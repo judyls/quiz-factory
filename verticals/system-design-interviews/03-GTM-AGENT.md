@@ -118,7 +118,11 @@ mechanic rather than buying more traffic into it.
 
 1. **The scorecard** → `share_clicked / diagnostic_completed`. It must look like a real
    evaluation form, be legible at 400px in a feed, and carry enough specificity to prove
-   it's about that person. Cute badges get shared to friends; instrument-shaped artifacts
+   it's about that person — which here means the six axes on named bands plus the taker's
+   own quoted sentence, and no score, rank or level. That is not a weaker artifact: the
+   audience panel found an unlabelled rank was the dealbreaker for 7 of 7 personas, and the
+   quoted-evidence version was accepted by 8 of 8, one of whom called being marked down
+   "annoying, but fair". Cute badges get shared to friends; instrument-shaped artifacts
    get shared to professional networks, which is the graph you're selling into.
 2. **Peer challenge** → `challenge_accepted / challenge_sent`. A direct competitive
    invitation in a competence domain outperforms any broadcast share. Make it one tap.
@@ -131,7 +135,13 @@ mechanic rather than buying more traffic into it.
    instead of claims.
 5. **Referral** — one free mock per referred completion. Cheap, and the unit you're giving
    away costs you an API call.
-6. **Leaderboard** → return visits. Anonymous per-scenario percentiles.
+6. **Leaderboard** → return visits. **Deferred, and not a percentile.** A per-scenario
+   rank distribution is a rank with extra steps, and the reveal one screen earlier
+   deliberately carries none — `rubric.md` cut the composite, the rank and the level claim
+   because the mapping was not computable, and panel run 2 flagged the leaderboard as
+   contradicting that. Once `calibration-plan.md` Phase 3 clears, the honest version is a
+   per-scenario **band** distribution carrying its sample ("at bar or above: 38% of 412
+   answers"), which still earns the return visit without ranking anyone.
 
 ### Launch sequence
 

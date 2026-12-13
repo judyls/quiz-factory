@@ -24,12 +24,17 @@ cohort:            Mid-to-senior backend, infra, and ML-platform engineers (L4-L
                    engineers blocked on promotion by design-communication signal.
 dated_pain:        A scheduled onsite loop 1-6 weeks out, whose system design round decides
                    level and therefore several hundred thousand dollars of compensation.
-status_currency:   "Scored at the Staff bar on tradeoff articulation" — a credible,
-                   rubric-shaped claim about engineering judgment.
+status_currency:   "Above bar on tradeoff articulation — here is the sentence that earned
+                   it." A rubric-shaped claim about one axis, carrying its own evidence.
+                   Deliberately not a level claim: no composite, no rank and no level ship
+                   — see rubric.md, "What ships instead of a level claim". The band name is
+                   the status, and the quote is what makes it credible.
 scored_axes:       requirements_scoping, capacity_cost_estimation, high_level_design,
                    deep_dive_failure_modes, tradeoff_articulation, communication_collaboration
-share_artifact:    An interview scorecard image: 6 axes, 4-level marks, cohort percentile,
-                   one named blind spot, one named strength. Looks like a real eval form.
+share_artifact:    An interview scorecard image: 6 axes, each marked on the rubric's four
+                   bands with the band named, one named blind spot, one named strength.
+                   No composite, no rank, no level claim — see rubric.md, "What ships
+                   instead of a level claim". Looks like a real eval form.
 price_anchor:      $47-279 course pricing; $90-120 per human mock session. See
                    RESEARCH-NOTES.md, gathered 2026-11-16. Re-verify before use.
 paid_product:      Unlimited AI mock system design interviews, in character, scored against
