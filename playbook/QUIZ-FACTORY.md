@@ -201,7 +201,7 @@ These are the failure modes. Each one has killed a product of this shape.
 | --- | --- | --- |
 | 0 | Vertical qualified, config filled, teardown of the prior quiz complete | 4/5 gates, with evidence |
 | 1 | 12 scenarios + rubric + reference solutions, reviewed by one real practitioner | A practitioner says the axes are legitimate |
-| 2 | Hook + Reveal + Artifact, instrumented, no paid product yet | Completion rate and share rate clear the kill metric |
+| 2 | Hook + Reveal + Artifact, instrumented, no paid product yet. **Audience panel verdict SHIP before launch** (`.claude/skills/audience-panel`) | Completion rate and share rate clear the kill metric |
 | 3 | AI counterpart + grader, calibrated against hand-scored transcripts | Grader agreement with human labels is acceptable and it is not flattering |
 | 4 | Paywall, pricing, drills, progress | Paid conversion clears the kill metric |
 | 5 | Retention bridge | — |

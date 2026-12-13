@@ -104,6 +104,10 @@ nothing; "you're at the 34th percentile among engineers targeting frontier labs"
 either relief or alarm, and both are motivating. Percentiles need volume, so seed them from
 the question bank's expected distribution and switch to real data as it accumulates.
 
+**Challenged by the system design audience panel (2026-12-05):** a technical cohort detects
+an unlabelled seeded percentile and calls it fake in public. Always show n, or show bands
+until n exists. Confirm against real data.
+
 ## B2. The specific, slightly unflattering diagnosis travels furthest
 Pure flattery gets screenshot-shared less than people expect, because posting it is a
 boast with no information in it. The high-share result is **specific, credible, and a

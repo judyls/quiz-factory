@@ -113,11 +113,20 @@ Instrument per-question drop-off from the first deploy.
 ### Layer 2 — The Reveal (free, still no auth)
 
 Immediately on completion, no gate:
-- Composite score + **cohort percentile**.
+- Composite score + **cohort percentile, always with its sample**: `84th percentile · n =
+  1,240 takers since Dec 2`. **Until n ≥ 300, show no percentile**: show each axis as
+  below / at / above bar and say why ("percentiles appear once 300 people have taken it").
+  Never show a seeded percentile unlabelled. The audience panel (2026-12-05) found an
+  unlabelled percentile was the dealbreaker for 7 of 7 personas, and the two most
+  influential ones would post publicly that it was "fiction".
 - The **named blind spot**: lowest axis, specific and a little blunt, with what it costs in
-  a real loop. "Capacity estimation: 31st percentile. You picked the right architecture
-  twice without ever sizing it. In a 45-minute round this is where the interviewer stops
-  believing you've run this in production."
+  a real loop, **and the evidence, free: the user's own sentence, quoted, with the scenario
+  it came from**. "Capacity estimation: below bar. Scenario 1, you said: *'I'd switch to
+  continuous batching and that should fix both.'* Nothing in that answer was sized. In a
+  45-minute round this is where the interviewer stops believing you've run this in
+  production." The quote is what makes the finding about this person and not a template;
+  two panel personas caught a template reveal miscounting their answers. If the grader
+  can't find a quotable sentence, it must not name that axis as the blind spot.
 - The named strength, so it isn't purely demoralizing.
 - One concrete next action.
 
@@ -129,8 +138,17 @@ mock interview.
 - `/api/scorecard/[id]` → OG image via Next.js `ImageResponse`. Renders as an **interview
   evaluation form**: 6 axes, 4-level marks, percentile, blind spot, strength. Dark and
   light variants. Legible as a thumbnail — assume it's seen at 400px wide in a feed.
-- One-tap share to X and LinkedIn, pre-filled with text a person would actually write.
-- **Challenge link** `/c/[token]`: same 12 scenarios, head-to-head comparison on completion.
+- **The challenge link is the primary share action**: the largest button, first in order.
+  `/c/[token]` gives the same 12 scenarios and a head-to-head comparison on completion.
+  Copy: "Send to someone prepping: same 12 scenarios, compare after."
+  The panel found that private challenges were the channel that worked (6 of 8), and
+  that public score posts were not (0 of 8).
+- Secondary: share to X and LinkedIn. **The pre-filled text never claims an interview, an
+  onsite, or a job search, and never includes the score.** It talks about the questions:
+  "12 system design scenarios on inference infra, with real numbers, not 'design bitly'.
+  Scenario 12 got me." The scorecard image is attached **only if the user toggles it on**
+  (off by default). "Before my onsite" was rejected by 7 of 7 panel personas: it tells the
+  poster's manager they're interviewing.
 - `/leaderboard`: anonymous per-scenario percentile distribution.
 - `/q/[slug]`: a **public page per scenario** — the problem, the tradeoff space, a worked
   at-bar answer, and a CTA into the mock. This is the compounding acquisition surface;
