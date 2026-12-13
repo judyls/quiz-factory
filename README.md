@@ -24,6 +24,7 @@ verticals/     one folder per instantiation.
 | `templates/BUILD-AGENT.template.md` | Build brief scaffold |
 | `templates/CONTENT-AGENT.template.md` | Rubric + question bank + grader calibration scaffold |
 | `templates/GTM-AGENT.template.md` | Positioning, pricing, launch, virality scaffold |
+| **`.claude/skills/audience-panel/`** | **Audience verification gate.** Synthetic, calibrated panel of the cohort → SHIP / FIX / KILL on love, share, return, pay, and love-market size. Run before Phase 2 launch; graded against real numbers after |
 | `verticals/system-design-interviews/` | Fully worked example: CONFIG, three filled briefs, research notes |
 | `verticals/_archive-ceo-founders/` | The original vertical, and why it was replaced |
 
@@ -39,6 +40,8 @@ verticals/     one folder per instantiation.
 3. **Copy the three agent templates** into the same folder and fill the `<<PLACEHOLDERS>>`.
    Read the system-design versions alongside them for the level of specificity expected.
 4. **Run three separate sessions** — content, build, GTM, in that priority order.
+5. **Run the audience panel** (`/audience-panel`) once the reveal and share artifact are
+   specced, and again before launch. A KILL on Truth or Status stops the launch.
 
 ## To run a vertical
 
