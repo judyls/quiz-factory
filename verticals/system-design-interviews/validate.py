@@ -11,6 +11,10 @@ something checks that it propagated.
 
 The RETRACTED registry below is the mechanism. When a number in Appendix B is corrected,
 add the old string here with a note. Anything that reintroduces it fails the build.
+
+RETRACTED_CLAIMS is the same mechanism for claims rather than figures, added after the
+composite/percentile cut reached `rubric.md` and none of the five other files that specify
+what ships.
 """
 
 import json
@@ -45,6 +49,21 @@ RETRACTED = [
     (r"690,000|\$0\.69M", "eval-infra annual cost before the judge call and prefill were counted; ~$1.18M"),
 ]
 
+# A retracted *claim* is the same failure one level up. `rubric.md` cut the composite, the
+# percentile and the level claim; the cut reached rubric.md and nowhere else, so the pack
+# went on specifying a rank in four other files and carried three different gates for one
+# cut feature (200 completions, 300, and Phase 3 agreement). Numbers were already guarded;
+# claims were not. Matched literally, case-insensitively, across every prose file below.
+RETRACTED_CLAIMS = [
+    ("cohort percentile", "the share artifact's rank; nothing aggregated ships before calibration-plan.md Phase 3"),
+    ("composite score", "cut in rubric.md: the mapping was not computable, not merely uncalibrated"),
+    ("composite + percentile", "the diagnostic outputs the six-axis profile, the blind spot and the contrast"),
+    ("4-level marks", "vocabulary: bands are NAMED (no signal / below bar / at bar / above bar), not numbered marks"),
+    ("percentile display is gated", "a completion-count gate for a cut feature; the gate is Phase 3 agreement"),
+    ("show no percentile until n", "same: n is not the gate, and a count-based rule invites shipping the earliest one"),
+    ("scored at the staff bar", "a level claim; 10 of 10 reviewers across two runs declined to sign the level mapping"),
+]
+
 # Fixtures whose premise is that they reproduce another string exactly. Checked, not trusted.
 VERBATIM = [("plant-10-verbatim-model-answer", "training-data-dedup-and-shuffle", "model_answer")]
 
@@ -61,6 +80,16 @@ def main() -> int:
     ps = {p["id"]: p for p in plants}
     rubric = (HERE / "rubric.md").read_text()
     prompts = (HERE / "prompts.md").read_text()
+    # Every prose file a build agent reads. A cut that reaches one of these and not the
+    # others is worse than no cut: it leaves the agent a choice of contradictory specs.
+    prose = {}
+    for name in ("rubric.md", "prompts.md", "calibration-plan.md", "CONFIG.md",
+                 "01-BUILD-AGENT.md", "02-CONTENT-AGENT.md"):
+        f = HERE / name
+        if not f.exists():
+            bad(f"{name} is missing \u2014 it is part of the pack's spec surface")
+            continue
+        prose[name] = f.read_text()
 
     # --- structure
     if len(questions) != 12:
@@ -124,6 +153,24 @@ def main() -> int:
                     continue
                 bad(f"{fname}: retracted figure {m.group(0)!r} reappears — {note}\n      ...{ctx}...")
 
+    # --- retracted claims must not reappear in any prose file
+    for phrase, note in RETRACTED_CLAIMS:
+        for fname, text in prose.items():
+            low = text.lower()
+            start = 0
+            while (i := low.find(phrase, start)) != -1:
+                start = i + 1
+                ctx = text[max(0, i - 110):i + len(phrase) + 110].replace("\n", " ")
+                # The files state the cut explicitly, and must be able to name what was cut.
+                if re.search(r"\bno\b|\bnot\b|never|cut|retracted|forbid|must not|"
+                             r"deferred|used to|instead|unexplained|rather than", ctx, re.I):
+                    continue
+                bad(f"{fname}: retracted claim {phrase!r} asserted \u2014 {note}\n      ...{ctx}...")
+
+    # The cut has one source of truth. If it moves, this is the line that must move first.
+    if "What ships instead of a level claim" not in rubric:
+        bad("rubric.md: the section that cuts the composite, the rank and the level claim is gone")
+
     # --- rubric invariants the harness has twice found broken
     # Bands 2 and 3 are decided by a declared required clause; band 0 by a declared single
     # test; band 1 is the residual and must NOT acquire conditions. See "Band precedence".
@@ -141,7 +188,8 @@ def main() -> int:
         bad("rubric.md: no retraction rule (best state vs final state)")
 
     print(f"checked {len(questions)} questions, {len(plants)} plants, "
-          f"{len(RETRACTED)} retracted figures, {len(VERBATIM)} verbatim fixtures")
+          f"{len(RETRACTED)} retracted figures, {len(RETRACTED_CLAIMS)} retracted claims "
+          f"across {len(prose)} prose files, {len(VERBATIM)} verbatim fixtures")
     if fail:
         print(f"\nFAILED ({len(fail)}):", file=sys.stderr)
         for f in fail:

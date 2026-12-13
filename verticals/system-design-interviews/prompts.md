@@ -138,7 +138,10 @@ past a soft deadline. The phase boundary is also where the canvas snapshot is ta
 The diagnostic is not an interview and must not become one. Twelve items, one spoken answer
 each, **at most one probe per item**, and the probe is **selected from the item's own
 `followups` list — never generated**. Free generation here would make every candidate's
-diagnostic different, which destroys the percentile.
+diagnostic different, which destroys comparability — two takers' scores mean the same thing
+only if they were asked the same thing, and the blind-spot claim rests on that. (It is
+comparability, not a rank: the composite and the percentile are cut. See `rubric.md`,
+"What ships instead of a level claim".)
 
 ```text
 You are reading one item from a diagnostic to a candidate and, at most once, asking a

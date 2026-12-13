@@ -16,12 +16,16 @@ cohort:            Mid-to-senior backend, infra, and ML-platform engineers (L4�
 dated_pain:        A scheduled onsite loop, 1–6 weeks out, with a 45–60 min system design
                    round that decides level and therefore several hundred thousand dollars
                    of compensation.
-status_currency:   "Scored at the Staff bar on tradeoff articulation" — a credible,
-                   rubric-shaped claim about engineering judgment.
+status_currency:   "Above bar on tradeoff articulation — here is the sentence that earned
+                   it." A rubric-shaped claim about one axis, carrying its own evidence.
+                   Deliberately NOT a level: rubric.md ships no level claim, no composite
+                   and no percentile. The band name is the status, and it is credible
+                   precisely because the quote ships with it.
 scored_axes:       requirements_scoping, capacity_cost_estimation, high_level_design,
                    deep_dive_failure_modes, tradeoff_articulation, communication_collaboration
-share_artifact:    An interview scorecard image: 6 axes, 4-level marks, cohort percentile,
-                   one named blind spot, one named strength. Looks like a real eval form.
+share_artifact:    An interview scorecard image: 6 axes, each marked on the rubric's four
+                   bands with the band named, one named blind spot, one named strength.
+                   No composite, no percentile, no level. Looks like a real eval form.
 price_anchor:      Hello Interview Premium ~$47/month or ~$279 lifetime; human mock
                    sessions ~$90–120 each; AI interview tools $8–60/mo but almost none
                    cover system design. See RESEARCH-NOTES.md (same folder). Re-verify.
@@ -113,12 +117,28 @@ Instrument per-question drop-off from the first deploy.
 ### Layer 2 — The Reveal (free, still no auth)
 
 Immediately on completion, no gate:
-- Composite score + **cohort percentile, always with its sample**: `84th percentile · n =
-  1,240 takers since Dec 2`. **Until n ≥ 300, show no percentile**: show each axis as
-  below / at / above bar and say why ("percentiles appear once 300 people have taken it").
-  Never show a seeded percentile unlabelled. The audience panel (2026-12-05) found an
-  unlabelled percentile was the dealbreaker for 7 of 7 personas, and the two most
-  influential ones would post publicly that it was "fiction".
+- **The six-axis profile, and nothing aggregated.** Each axis shows its continuous score
+  (0.00–3.00) and the band it falls in, named in the rubric's own words: `0 no signal ·
+  1 below bar · 2 at bar · 3 above bar`. **No composite, no percentile, no level** — not
+  at n = 1,240 and not at n = 300. The gate is `calibration-plan.md`'s Phase 3, agreement
+  against hand-scored sessions, *not* a sample size: the defect was that the mapping was
+  never computable, not that the cohort was small. `rubric.md` → "What ships instead of a
+  level claim" cut it after 10 of 10 simulated reviewers across two runs declined to sign
+  it, with the staff row unreachable and the rows not exhaustive. A composite shipped here
+  is a number the content pack refuses to define.
+  The audience panel reached the same place from the taker's side: an unlabelled percentile
+  was the dealbreaker for 7 of 7 personas (2026-12-05), removing it fixed that for 8 of 8
+  (2026-12-12), and "no explanation of the composite score" is still in run 2's top-five
+  friction list — because the composite was still specified here.
+- **One label vocabulary, and name the scenarios behind each axis.** The reveal, the
+  scorecard image and the API read the same field and print the same four band names above.
+  Panel run 2's top friction, a dealbreaker for 5 of 8, was capacity reading "below bar" on
+  the reveal and "no signal" on the scorecard — two vocabularies for one axis. An axis the
+  12-item set never assessed is **"not assessed"**, never a 0 and never "no signal":
+  `rubric.md` Appendix A scores assessed items only, and fewer than two assessed items
+  reports **"insufficient signal"** instead of a score. Each axis names its scenarios
+  ("Capacity estimation · scenarios 1 and 8"), which is also what makes run 2's
+  unexplained "—" on high-level design legible.
 - The **named blind spot**: lowest axis, specific and a little blunt, with what it costs in
   a real loop, **and the evidence, free: the user's own sentence, quoted, with the scenario
   it came from**. "Capacity estimation: below bar. Scenario 1, you said: *'I'd switch to
@@ -136,7 +156,8 @@ mock interview.
 ### Layer 3 — The Artifact
 
 - `/api/scorecard/[id]` → OG image via Next.js `ImageResponse`. Renders as an **interview
-  evaluation form**: 6 axes, 4-level marks, percentile, blind spot, strength. Dark and
+  evaluation form**: 6 axes, each marked on the four named bands, blind spot, strength.
+  No composite, no percentile, no level — same contract as the reveal. Dark and
   light variants. Legible as a thumbnail — assume it's seen at 400px wide in a feed.
 - **The challenge link is the primary share action**: the largest button, first in order.
   `/c/[token]` gives the same 12 scenarios and a head-to-head comparison on completion.
@@ -149,7 +170,11 @@ mock interview.
   Scenario 12 got me." The scorecard image is attached **only if the user toggles it on**
   (off by default). "Before my onsite" was rejected by 7 of 7 panel personas: it tells the
   poster's manager they're interviewing.
-- `/leaderboard`: anonymous per-scenario percentile distribution.
+- `/leaderboard`: **deferred behind the same gate as the percentile.** A per-scenario
+  percentile distribution is a percentile with extra steps, and panel run 2 flagged that it
+  contradicts the no-percentile reveal sitting one screen earlier. Once the gate is met, the
+  honest version is a per-scenario *band* distribution carrying its sample ("at bar or
+  above: 38% of 412 answers"), never a rank.
 - `/q/[slug]`: a **public page per scenario** — the problem, the tradeoff space, a worked
   at-bar answer, and a CTA into the mock. This is the compounding acquisition surface;
   build the template early even if content lands later.
@@ -214,8 +239,8 @@ Boring and fast. Do not spend the week on infrastructure.
 
 ```
 users(id, email, created_at, cohort_tag, referred_by)
-diagnostic_attempts(id, user_id?, anon_id, started_at, completed_at, scores_jsonb, percentile)
-diagnostic_answers(attempt_id, question_id, choice, ms_to_answer)
+diagnostic_attempts(id, user_id?, anon_id, started_at, completed_at, axis_scores_jsonb)
+diagnostic_answers(attempt_id, question_id, transcript_text, audio_url?, ms_to_answer)
 scenarios(id, slug, title, axis_weights, constraints_jsonb, published)
 reference_solutions(scenario_id, required_beats_jsonb, traps_jsonb, followup_tree_jsonb)
 sessions(id, user_id, scenario_id, mode, started_at, ended_at, transcript_jsonb, canvas_snapshots)
@@ -225,6 +250,13 @@ drill_attempts(user_id, drill_id, score, created_at)
 shares(id, attempt_id, channel, created_at)
 challenges(token, from_attempt_id, to_attempt_id?)
 ```
+
+`axis_scores_jsonb` holds the six continuous scores and, per axis, the assessed question
+ids and the evidence quote. There is deliberately **no `percentile` column**: a nullable
+column is an invitation to render it, and nothing may compute one before the Phase 3 gate.
+`diagnostic_answers` holds a transcript, not a `choice` — the diagnostic is open spoken
+response, because `communication_collaboration` is a scored axis and multiple choice cannot
+measure it.
 
 Version the grader (`grader_version`). You will retune it, and you need to compare scores
 across versions without silently invalidating users' progress history.

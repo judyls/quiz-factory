@@ -16,9 +16,9 @@ generous grader is the most likely cause of a bad one.
 | --- | --- | --- |
 | What it is | 12 voice items, ~60s each, from `questions.json` | 45-minute session, judged over a full transcript |
 | Ships in | Phase 2 (first) | Phase 3 |
-| Output | composite + percentile + named blind spot → the share artifact | per-axis 0–3 with quoted evidence → the paid report |
+| Output | six axis scores + named blind spot + the at-bar contrast → the share artifact | per-axis 0–3 with quoted evidence → the paid report |
 | Calibrated against | item analysis + human band labels on the same 12 answers | 20+ hand-scored full transcripts |
-| Fails by | items that don't discriminate; percentiles computed too early | flattery; disagreement concentrated in one or two axes |
+| Fails by | items that don't discriminate; any aggregate shipped before Phase 3 | flattery; disagreement concentrated in one or two axes |
 
 They share `rubric.md`, which is why a rubric defect shows up in both. **Calibrate A
 first** — it ships first, it is cheaper to label (12 short answers vs a 45-minute
@@ -125,7 +125,7 @@ and the tails are where graders fail.
 | --- | --- | --- |
 | 12 | Real candidates recruited from the cohort (r/ExperiencedDevs, ML-infra Discords), paid, told they are helping calibrate | The actual distribution |
 | 4 | Practitioners who pass these loops, answering normally | Establishes that band 3 is reachable |
-| 4 | Practitioners asked to answer **at the mid-level bar on purpose** | The 1/2 boundary, which is where percentile claims live |
+| 4 | Practitioners asked to answer **at the mid-level bar on purpose** | The 1/2 boundary, which is where the blind-spot claim lives |
 | 12 | **Adversarial plants, authored** (below) | Each targets one specific grader failure |
 
 Real transcripts cannot be replaced by synthetic ones for the first 20. A grader tuned
@@ -194,21 +194,42 @@ choice. These items are open response graded 0–3, so the equivalent checks are
 **Expect to cut items.** 12 items that all survive first contact would be surprising; plan
 to author 4–6 spares from the same families so the instrument stays at 12 after cuts.
 
-### The percentile problem — a content decision, not a GTM one
+### The percentile problem — resolved by cutting it, not by gating it
 
-The share artifact's credibility rests on the percentile, and the percentile cannot exist
-before the cohort does.
+This section used to say the share artifact's credibility rested on a rank, and to gate its
+display at 200 completions. Both are retracted. `rubric.md` → "What ships instead of a level
+claim" cut the composite, the rank and the level claim outright, for a reason no sample size
+addresses: the mapping was **not computable** — the staff row was unreachable and the rows
+were not exhaustive — and 10 of 10 simulated reviewers across two harness runs declined to
+sign it while all 10 signed the six axes.
 
-- **Show no percentile until n ≥ 200 completions.** Until then the reveal shows the band,
-  the named blind spot, and the named strength — which the playbook already says is the
-  substantive part — and says plainly that percentiles unlock once the cohort is large
-  enough. An honest absence is cheaper than a number that moves 20 points in week two.
-- **Re-baseline at n = 200, 1,000, and 5,000**, and expect the distribution to shift:
-  earliest traffic arrives through a sharer's own network and is not representative.
-- Percentiles are computed **per axis as well as composite**, because the named blind spot
-  is an axis-level claim.
-- Store the norm version on every completed attempt, so a user's old scorecard can still
-  be explained after re-baselining.
+The gate is therefore Phase 3 below, agreement against hand-scored sessions, and not a
+completion count. Leaving a count-based rule here was the same propagation failure run 2
+found in Appendix B: the correction landed in one file and the pack went on selling the old
+claim everywhere else. It also left three different gates for one cut feature — 200
+completions here, 300 in the build brief, Phase 3 in the rubric — which is how a build agent
+ends up implementing the earliest one it reads.
+
+**What the diagnostic outputs instead:** the six axis scores (continuous, 0.00–3.00, each
+with its quoted evidence), the named blind spot, the named strength, and what an at-bar
+answer to the same item sounds like. The audience panel measured that trade from the taker's
+side: removing the unlabelled rank moved it from the dealbreaker for 7 of 7 personas to 0 of
+8, and the quoted-evidence reveal was accepted by 8 of 8. The profile is not a consolation
+prize for a missing rank — it is what made the reveal credible.
+
+**Conditions on any future rank**, kept because they were the sound part of this section:
+
+- It is a **norm, not a standard**: where someone sits among self-selected prep-tool users,
+  a harder reference group than the applicant pool, and it must be described that way
+  rather than as "the cohort".
+- It is **re-baselined** at each order of magnitude and expected to shift — the earliest
+  traffic arrives through a sharer's own network and is not representative.
+- Every completed attempt stores its **norm version**, so an old scorecard can still be
+  explained after re-baselining.
+- It is computed **per axis as well as in aggregate**, because the blind spot is an
+  axis-level claim.
+- It ships with the enumeration test `rubric.md` demands of any future level mapping:
+  proof that the mapping is total and that every row is reachable.
 
 ---
 
@@ -304,9 +325,10 @@ against this pack as written.
    is that scores predict loop outcomes. That needs `outcome_reported{result}` at volume,
    it will be self-selected and noisy, and it is a year-one measurement, not a launch one.
    Do not imply it earlier.
-4. **The percentile is a norm, not a standard.** It says where someone sits among
-   self-selected prep-tool users, which is a harder reference group than the general
-   applicant pool and should be described that way rather than as "the cohort".
+4. **No aggregate ships, so Phase 3 validates none.** The composite, the rank and the
+   level claim are cut, not pending; what is being measured here is the six per-axis
+   scores. Any future aggregate is subject to the conditions above, and the first of them
+   is that it is a norm rather than a standard.
 
 ---
 
@@ -316,14 +338,19 @@ against this pack as written.
 is a test per cap. `grader_version` and `norm_version` on every row. The 12 plants belong
 in the test suite as fixtures — they are regression tests on grader harshness, and they are
 the cheapest protection against the grader drifting generous across prompt revisions.
-Percentile display is gated at n ≥ 200.
+No composite, no rank and no level claim ship from the diagnostic — the gate is Phase 3
+agreement, not a completion count. The reveal and the scorecard image must read the same
+field and print the rubric's four band names (`no signal / below bar / at bar / above bar`);
+an axis the 12-item set never assessed is "not assessed", never a 0.
 
 **To the GTM agent:** no calibration number exists yet. When one does, it will carry a
 sample size and an error bar, and both belong in any public claim. The defensible claims
 before calibration are about *method* — a separate out-of-band judge, caps that prevent a
 score without a number, every score carrying quoted evidence, a rubric grounded in
-published guidance with the departures stated — not about agreement. Also: the percentile
-is against self-selected prep-tool users, not against all applicants, and saying so is
-better positioning than the vaguer claim, because this cohort checks.
+published guidance with the departures stated — not about agreement. Also: there is no rank to
+position — it is cut, not pending — so the claim is about method and about the named blind
+spot with the taker's own sentence quoted under it. If a rank ever ships it is against
+self-selected prep-tool users, not against all applicants, and saying so is better
+positioning than the vaguer claim, because this cohort checks.
 
 Cited keys resolve in [`rubric.md`](rubric.md#sources).
