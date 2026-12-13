@@ -84,7 +84,7 @@ def main() -> int:
     # others is worse than no cut: it leaves the agent a choice of contradictory specs.
     prose = {}
     for name in ("rubric.md", "prompts.md", "calibration-plan.md", "CONFIG.md",
-                 "01-BUILD-AGENT.md", "02-CONTENT-AGENT.md"):
+                 "01-BUILD-AGENT.md", "02-CONTENT-AGENT.md", "03-GTM-AGENT.md"):
         f = HERE / name
         if not f.exists():
             bad(f"{name} is missing \u2014 it is part of the pack's spec surface")
